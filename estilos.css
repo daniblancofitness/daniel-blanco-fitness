@@ -179,20 +179,30 @@ li { margin-bottom: 0.4rem; }
   h1 { font-size: 1.7rem; }
   .pagina { padding-top: 1.75rem; padding-bottom: 6rem; }
   .boton { width: 100%; text-align: center; }
+  /* Botón redondo en la esquina: no tapa el contenido.
+     El texto del enlace sigue ahí para lectores de pantalla. */
   .whatsapp-flotante {
     display: block;
     position: fixed;
-    left: 1rem;
     right: 1rem;
     bottom: 1rem;
-    padding: 0.85rem 1rem;
-    text-align: center;
-    background: var(--fondo);
-    color: var(--texto);
-    border: 1px solid var(--texto);
-    font-weight: 700;
-    text-decoration: none;
-    box-shadow: 0 2px 0 var(--texto);
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 50%;
+    background-color: #25d366;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.5A8.5 8.5 0 1 1 21 11.5z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 1.75rem;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+    white-space: nowrap;
+    text-indent: 200%;
+    z-index: 10;
+  }
+  .whatsapp-flotante:focus-visible {
+    outline: 3px solid var(--enlace);
+    outline-offset: 3px;
   }
 }
 
