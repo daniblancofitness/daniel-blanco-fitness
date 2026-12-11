@@ -136,6 +136,11 @@ li { margin-bottom: 0.4rem; }
 }
 .datos th { font-weight: 400; color: var(--suave); width: 45%; padding-right: 1rem; }
 
+/* Imagen de ejemplo del plan */
+.captura { margin: 1.25rem 0 1rem; }
+.captura img { display: block; width: 100%; height: auto; border: 1px solid var(--linea); }
+.captura figcaption { margin-top: 0.5rem; color: var(--suave); font-size: 0.95rem; }
+
 /* Llamadas a la acción */
 .acciones {
   display: flex;
