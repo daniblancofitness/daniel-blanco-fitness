@@ -1,0 +1,281 @@
+/* Daniel Blanco · Entrenamiento online
+   Estilo basado en Tom Modern: fondo casi blanco, esquinas rectas,
+   una sola letra (Geist) y un solo color de acento, el naranja. */
+
+@font-face {
+  font-family: "Geist";
+  src: url("fuentes/Geist-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --texto: #27272a;
+  --suave: #52525b;
+  --fondo: #fafafa;
+  --tarjeta: #ffffff;
+  --borde: #969696;
+  --linea: #d4d4d8;
+  --naranja: #ff5a00;        /* solo fondos de botón y detalles */
+  --naranja-hover: #ff7a33;
+  --naranja-texto: #b83f00;  /* naranja oscuro que se lee bien como texto */
+  --ancho: 68rem;
+  --letra: "Geist", "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background-color: var(--fondo);
+  background-image:
+    linear-gradient(rgba(150, 150, 150, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(150, 150, 150, 0.06) 1px, transparent 1px);
+  background-size: 30px 30px;
+  color: var(--texto);
+  font-family: var(--letra);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+.pagina {
+  max-width: var(--ancho);
+  margin: 0 auto;
+  padding: 0 1.5rem 3rem;
+}
+
+/* Cabecera */
+.cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem 2rem;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--borde);
+}
+.cabecera .nombre {
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--texto);
+  text-decoration: none;
+}
+.cabecera .lema { margin: 0; color: var(--suave); font-size: 0.9375rem; line-height: 1.4; }
+.menu { display: flex; gap: 1.75rem; }
+.menu a {
+  padding: 0.65rem 0;
+  color: var(--texto);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+.menu a:hover, .menu a[aria-current] { border-bottom-color: var(--naranja); color: var(--texto); }
+
+/* Texto */
+h1, h2, h3 { margin: 0; font-weight: 700; text-wrap: balance; }
+h1 { font-size: clamp(2.25rem, 5.4vw, 3.75rem); line-height: 1.04; letter-spacing: -0.04em; }
+h2 { font-size: 1.5rem; line-height: 1.2; letter-spacing: -0.03em; }
+h3 { font-size: 1.0625rem; line-height: 1.4; letter-spacing: -0.01em; }
+p { margin: 0 0 1rem; }
+.cuerpo > :last-child { margin-bottom: 0; }
+.entradilla { font-size: 1.1875rem; color: var(--suave); max-width: 40rem; }
+.nota { color: var(--suave); font-size: 1rem; }
+strong { font-weight: 600; }
+
+a { color: var(--naranja-texto); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+a:hover { color: var(--texto); text-decoration-thickness: 2px; }
+a:focus-visible { outline: 2px solid var(--texto); outline-offset: 3px; }
+
+ul, ol { margin: 0 0 1rem; padding-left: 1.2rem; }
+li { margin-bottom: 0.5rem; }
+li::marker { color: var(--naranja-texto); }
+
+/* Portada */
+.portada { padding: 4.5rem 0 5rem; }
+.portada h1 { max-width: 15em; margin-bottom: 1.5rem; }
+.portada.interior { padding: 2rem 0 4rem; }
+.portada.interior h1 { margin-top: 1.75rem; }
+.migas { margin: 0; }
+.migas a { display: inline-block; padding: 0.5rem 0; }
+.elige { margin: 2.5rem 0 0.9rem; font-weight: 600; }
+.arranque { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin: 2rem 0 0; }
+.arranque span { font-size: 1.125rem; font-weight: 600; }
+
+/* Las dos puertas */
+.caminos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+.caminos li { margin: 0; display: flex; }
+.caminos a {
+  flex: 1;
+  position: relative;
+  padding: 1.5rem 4rem 1.6rem 1.5rem;
+  background: var(--tarjeta);
+  border: 1px solid var(--texto);
+  box-shadow: 4px 4px 0 rgba(150, 150, 150, 0.16);
+  color: var(--texto);
+  text-decoration: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.caminos a::after {
+  content: "→" / "";
+  position: absolute;
+  right: 1.4rem;
+  top: 1.2rem;
+  font-size: 1.5rem;
+  line-height: 1.4;
+  color: var(--naranja-texto);
+}
+.caminos a:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 rgba(150, 150, 150, 0.28); }
+.caminos .titulo { display: block; font-size: 1.375rem; line-height: 1.25; font-weight: 700; letter-spacing: -0.03em; }
+.caminos .desc { display: block; margin-top: 0.5rem; color: var(--suave); }
+
+/* Bloques: título a la izquierda, contenido a la derecha */
+.bloque {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 1rem 2.5rem;
+  padding: 3.25rem 0;
+  border-top: 1px solid var(--borde);
+}
+
+/* Dos fichas juntas en las páginas de servicio */
+.pareja { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; padding-bottom: 4rem; }
+.ficha {
+  padding: 1.75rem;
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  box-shadow: 4px 4px 0 rgba(150, 150, 150, 0.16);
+}
+.ficha h2 { margin-bottom: 1.1rem; }
+
+/* Pasos */
+.pasos { list-style: none; margin: 0; padding: 0; counter-reset: paso; }
+.pasos li {
+  counter-increment: paso;
+  display: block;
+  position: relative;
+  margin: 0;
+  padding: 0.9rem 0 0.9rem 3.25rem;
+  border-bottom: 1px solid var(--linea);
+}
+.pasos li:first-child { padding-top: 0; }
+.pasos li:last-child { border-bottom: 0; padding-bottom: 0; }
+.pasos li::before {
+  content: counter(paso);
+  position: absolute;
+  left: 0;
+  font-size: 1.5rem;
+  line-height: 1.7rem;
+  font-weight: 700;
+  color: var(--naranja-texto);
+}
+
+/* Tablas de precio y condiciones */
+.datos { width: 100%; border-collapse: collapse; margin: 0 0 1.25rem; }
+.datos th, .datos td { padding: 0.8rem 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--linea); }
+.datos tr:first-child th, .datos tr:first-child td { padding-top: 0; }
+.datos th { width: 38%; padding-right: 1.25rem; font-weight: 400; color: var(--suave); }
+.precio tr:first-child th { vertical-align: middle; }
+.precio tr:first-child td { font-size: 2.25rem; line-height: 1.15; font-weight: 700; letter-spacing: -0.04em; padding-bottom: 1rem; }
+
+/* Ejemplo del plan */
+.captura { margin: 1.5rem 0 0; }
+.captura img { display: block; width: 100%; height: auto; border: 1px solid var(--texto); box-shadow: 8px 8px 0 rgba(150, 150, 150, 0.2); }
+.captura figcaption { margin-top: 1.1rem; color: var(--suave); font-size: 0.9375rem; }
+
+/* Preguntas */
+.preguntas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 2.5rem; }
+.preguntas h3 { margin-bottom: 0.35rem; }
+.preguntas p { margin: 0; color: var(--suave); }
+
+/* Botones */
+.acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; margin: 1.25rem 0; }
+.acciones > a:not(.boton) { padding: 0.5rem 0; }
+.boton {
+  display: inline-block;
+  padding: 0.9rem 1.5rem;
+  background: var(--naranja);
+  border: 1px solid var(--texto);
+  color: #1c1c1e;
+  font-weight: 700;
+  line-height: 1.3;
+  text-decoration: none;
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+.boton:hover { background: var(--naranja-hover); color: #1c1c1e; transform: translate(-2px, -2px); box-shadow: 4px 4px 0 rgba(39, 39, 42, 0.35); }
+
+/* Último bloque, en oscuro */
+.cierre { margin-top: 1rem; padding: 2.75rem 2.5rem; background: var(--texto); border: 0; color: #ffffff; }
+.cierre .nota { color: #d4d4d8; }
+.cierre .acciones:first-child { margin-top: 0; }
+.cierre a:not(.boton) { color: #ffffff; }
+.cierre a:focus-visible { outline-color: #ffffff; }
+.cierre .boton { border-color: var(--naranja); }
+.cierre .boton:hover { box-shadow: none; }
+
+.cierre-legal { padding: 2rem 0 0; border-top: 1px solid var(--borde); }
+
+/* Pie */
+.pie { margin-top: 3rem; font-size: 0.9375rem; color: var(--suave); }
+.pie p { margin-bottom: 0.6rem; }
+
+.whatsapp-flotante { display: none; }
+
+@media (max-width: 52rem) {
+  .bloque { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; padding: 2.5rem 0; }
+  .pareja, .caminos, .preguntas { grid-template-columns: minmax(0, 1fr); }
+  .preguntas { gap: 1.5rem; }
+  .portada { padding: 2.75rem 0 3.25rem; }
+  .portada.interior { padding: 1.25rem 0 2.75rem; }
+  .pareja { padding-bottom: 2.75rem; }
+}
+
+@media (max-width: 40rem) {
+  .pagina { padding: 0 1.25rem 6.5rem; }
+  .menu { display: none; }
+  .entradilla { font-size: 1.125rem; }
+  .ficha { padding: 1.35rem; }
+  .boton { width: 100%; text-align: center; }
+  .caminos a { padding: 1.25rem 3.5rem 1.3rem 1.25rem; }
+  .caminos a::after { right: 1.15rem; top: 0.95rem; }
+  .cierre { margin-left: -1.25rem; margin-right: -1.25rem; padding: 2.25rem 1.25rem; }
+
+  /* Botón de WhatsApp en la esquina. El texto del enlace sigue ahí
+     para lectores de pantalla. */
+  .whatsapp-flotante {
+    display: block;
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    width: 3.5rem;
+    height: 3.5rem;
+    border: 1px solid var(--texto);
+    background-color: #25d366;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2327272a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.5A8.5 8.5 0 1 1 21 11.5z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 1.75rem;
+    overflow: hidden;
+    white-space: nowrap;
+    text-indent: 200%;
+    z-index: 10;
+  }
+  .whatsapp-flotante:focus-visible { outline: 3px solid var(--texto); outline-offset: 3px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+
+@media print {
+  .whatsapp-flotante, .acciones, .arranque, .menu { display: none; }
+}
+
+/* El teléfono no se parte en dos líneas */
+a[href="https://wa.me/34621061292"] { white-space: nowrap; }
