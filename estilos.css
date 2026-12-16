@@ -123,16 +123,6 @@ li::marker { color: var(--naranja-texto); }
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 .caminos img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; object-position: 50% 20%; border-bottom: 1px solid var(--texto); }
-.caminos .sin-foto {
-  display: block;
-  aspect-ratio: 3 / 2;
-  border-bottom: 1px solid var(--texto);
-  background:
-    linear-gradient(115deg, transparent 58%, var(--naranja) 58% 64%, transparent 64% 67%, var(--naranja) 67% 69%, transparent 69%),
-    linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px) 0 0 / 30px 30px,
-    linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px) 0 0 / 30px 30px,
-    var(--texto);
-}
 .caminos .texto { display: block; position: relative; padding: 1.5rem 4rem 1.6rem 1.5rem; }
 .caminos .texto::after {
   content: "→" / "";
