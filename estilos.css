@@ -137,6 +137,31 @@ li::marker { color: var(--naranja-texto); }
 .caminos .titulo { display: block; font-size: 1.375rem; line-height: 1.25; font-weight: 700; letter-spacing: -0.03em; }
 .caminos .desc { display: block; margin-top: 0.5rem; color: var(--suave); }
 
+/* Tercera opción de la portada: plan de 12 semanas */
+.aparte {
+  display: block;
+  position: relative;
+  margin-top: 2rem;
+  padding: 1.25rem 4rem 1.3rem 1.5rem;
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  color: var(--texto);
+  text-decoration: none;
+}
+.aparte::after {
+  content: "→" / "";
+  position: absolute;
+  right: 1.4rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--naranja-texto);
+}
+.aparte:hover { border-color: var(--texto); }
+.aparte .titulo { display: block; font-size: 1.1875rem; line-height: 1.3; font-weight: 700; letter-spacing: -0.02em; }
+.aparte .desc { display: block; margin-top: 0.3rem; color: var(--suave); }
+
 /* Bloques: título a la izquierda, contenido a la derecha */
 .bloque {
   display: grid;
@@ -155,6 +180,9 @@ li::marker { color: var(--naranja-texto); }
   box-shadow: 4px 4px 0 rgba(150, 150, 150, 0.16);
 }
 .ficha h2 { margin-bottom: 1.1rem; }
+.pareja[id] .ficha { display: flex; flex-direction: column; }
+.pareja[id] .cuerpo { flex: 1; display: flex; flex-direction: column; }
+.pareja[id] .acciones { margin: auto 0 0; padding-top: 0.75rem; }
 
 /* Fotos en las páginas de servicio */
 .foto { display: block; width: 100%; height: auto; border: 1px solid var(--texto); box-shadow: 4px 4px 0 rgba(150, 150, 150, 0.16); }
@@ -192,6 +220,15 @@ li::marker { color: var(--naranja-texto); }
 .datos th { width: 38%; padding-right: 1.25rem; font-weight: 400; color: var(--suave); }
 .precio tr:first-child th { vertical-align: middle; }
 .precio tr:first-child td { font-size: 2.25rem; line-height: 1.15; font-weight: 700; letter-spacing: -0.04em; padding-bottom: 1rem; }
+
+/* Comparación entre el plan de 12 semanas y la asesoría */
+.comparar { width: 100%; border-collapse: collapse; table-layout: fixed; margin: 0 0 1.25rem; }
+.comparar th, .comparar td { padding: 0.8rem 1.25rem 0.8rem 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--linea); }
+.comparar thead th { padding-top: 0; font-weight: 700; border-bottom-color: var(--borde); }
+.comparar thead td { padding-top: 0; border-bottom-color: var(--borde); }
+.comparar tbody th { font-weight: 400; color: var(--suave); }
+.comparar .cifra td { font-size: 1.75rem; line-height: 1.2; font-weight: 700; letter-spacing: -0.03em; }
+.comparar small { display: block; font-size: 1rem; font-weight: 400; letter-spacing: 0; color: var(--suave); }
 
 /* Ejemplo del plan */
 .captura { margin: 1.5rem 0 0; }
@@ -252,6 +289,10 @@ li::marker { color: var(--naranja-texto); }
   .presentacion { grid-template-columns: minmax(0, 1fr); }
   .presentacion .foto { max-width: 13rem; }
   .ficha { padding: 1.35rem; }
+  .comparar { font-size: 0.9375rem; }
+  .comparar th, .comparar td { padding-right: 0.75rem; }
+  .aparte { padding: 1.15rem 3.5rem 1.2rem 1.25rem; }
+  .aparte::after { right: 1.15rem; }
   .boton { width: 100%; text-align: center; }
   .caminos .texto { padding: 1.25rem 3.5rem 1.3rem 1.25rem; }
   .caminos .texto::after { right: 1.15rem; top: 0.95rem; }
