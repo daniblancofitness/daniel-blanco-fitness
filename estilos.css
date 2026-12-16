@@ -113,8 +113,8 @@ li::marker { color: var(--naranja-texto); }
 .caminos li { margin: 0; display: flex; }
 .caminos a {
   flex: 1;
-  position: relative;
-  padding: 1.5rem 4rem 1.6rem 1.5rem;
+  display: flex;
+  flex-direction: column;
   background: var(--tarjeta);
   border: 1px solid var(--texto);
   box-shadow: 4px 4px 0 rgba(150, 150, 150, 0.16);
@@ -122,7 +122,9 @@ li::marker { color: var(--naranja-texto); }
   text-decoration: none;
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
-.caminos a::after {
+.caminos img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; object-position: 50% 20%; border-bottom: 1px solid var(--texto); }
+.caminos .texto { display: block; position: relative; padding: 1.5rem 4rem 1.6rem 1.5rem; }
+.caminos .texto::after {
   content: "→" / "";
   position: absolute;
   right: 1.4rem;
@@ -153,6 +155,11 @@ li::marker { color: var(--naranja-texto); }
   box-shadow: 4px 4px 0 rgba(150, 150, 150, 0.16);
 }
 .ficha h2 { margin-bottom: 1.1rem; }
+
+/* Fotos en las páginas de servicio */
+.foto { display: block; width: 100%; height: auto; border: 1px solid var(--texto); box-shadow: 4px 4px 0 rgba(150, 150, 150, 0.16); }
+.con-foto { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 2rem 3rem; align-items: center; }
+.fotos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; padding-bottom: 1.25rem; }
 
 /* Pasos */
 .pasos { list-style: none; margin: 0; padding: 0; counter-reset: paso; }
@@ -229,7 +236,7 @@ li::marker { color: var(--naranja-texto); }
 
 @media (max-width: 52rem) {
   .bloque { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; padding: 2.5rem 0; }
-  .pareja, .caminos, .preguntas { grid-template-columns: minmax(0, 1fr); }
+  .pareja, .caminos, .preguntas, .con-foto, .fotos { grid-template-columns: minmax(0, 1fr); }
   .preguntas { gap: 1.5rem; }
   .portada { padding: 2.75rem 0 3.25rem; }
   .portada.interior { padding: 1.25rem 0 2.75rem; }
@@ -242,8 +249,8 @@ li::marker { color: var(--naranja-texto); }
   .entradilla { font-size: 1.125rem; }
   .ficha { padding: 1.35rem; }
   .boton { width: 100%; text-align: center; }
-  .caminos a { padding: 1.25rem 3.5rem 1.3rem 1.25rem; }
-  .caminos a::after { right: 1.15rem; top: 0.95rem; }
+  .caminos .texto { padding: 1.25rem 3.5rem 1.3rem 1.25rem; }
+  .caminos .texto::after { right: 1.15rem; top: 0.95rem; }
   .cierre { margin-left: -1.25rem; margin-right: -1.25rem; padding: 2.25rem 1.25rem; }
 
   /* Botón de WhatsApp en la esquina. El texto del enlace sigue ahí
